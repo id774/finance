@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 
 ########################################################################
-# finance/config.py: Settings loader of finance
+# finance/config.py: Settings loader for finance
 #
 #  Description:
 #  Resolve every operational value the pipeline needs: where data is

@@ -34,7 +34,7 @@
 #  - A missing API key fails before a request is made.
 #  - A non-object item in data is refused rather than silently discarded.
 #  - 401 and 403 raise AuthenticationError.
-#  - 429 raises RateLimitError once the retries are spent.
+#  - 429 raises RateLimitError after all retry attempts are exhausted.
 #  - 400 and 404 raise DataUnavailableError.
 #  - A retryable status is retried and then succeeds.
 #  - A transport failure and a non-JSON body raise DataSourceError.

@@ -312,8 +312,8 @@ class JQuantsSource:
 
         Raises:
             AuthenticationError: The key was rejected.
-            RateLimitError: The request was throttled and the retries
-                are spent.
+            RateLimitError: The request was throttled and all retry
+                attempts have been exhausted.
             DataUnavailableError: The endpoint or the range is outside
                 the subscribed plan.
             DataSourceError: Anything else, including a timeout and a
