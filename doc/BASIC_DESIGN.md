@@ -12,8 +12,8 @@ not restate them.
 
 ## 2. Design policy
 
-- **The contract decides.** Where a cleaner internal structure would change a
-  generated file, the file wins.
+- **Preserve the output contract.** The existing file format takes precedence
+  over changes that would simplify the internal structure.
 - **Dependency points one way.** A layer never imports one above it.
 - **Computation is separable from the world.** A module that computes does not
   open a file, make a request or read the environment, so that it can be tested

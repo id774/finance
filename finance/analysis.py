@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 
 ########################################################################
-# finance/analysis.py: The per stock pipeline
+# finance/analysis.py: Processing pipeline for each stock
 #
 #  Description:
 #  Run one stock end to end: read what is stored, fetch what is newer,
@@ -14,8 +14,8 @@
 #  live and what the calculations mean. The modules it calls know one or
 #  the other, never both.
 #
-#  Two behaviours here are load bearing and are preserved from the
-#  original rather than tidied away:
+#  The following two essential behaviours are preserved from the original
+#  implementation:
 #
 #  - A run that finds no new rows leaves ti_CODE.csv and the pickled
 #    models alone. On a market holiday nothing is rewritten, so the
@@ -27,9 +27,9 @@
 #
 #  The dates a fetch may ask for come from Settings.fetch_window, which
 #  is where the subscribed plan's delay and retention are applied. This
-#  layer decides the range and the data source answers it. The source is
-#  not told what plan it is on, and this layer does not know how the
-#  window was arrived at.
+#  layer determines the date range, and the data source retrieves data for
+#  that range. The data source does not receive the plan information, and
+#  this layer does not determine how the window is calculated.
 #
 #  Author: id774 (More info: https://id774.net)
 #  Source Code: https://github.com/id774/finance
@@ -76,7 +76,7 @@ logger = logging.getLogger(__name__)
 
 @dataclass(frozen=True)
 class AnalysisRequest:
-    """ What one stock's run is asked to do. """
+    """ Parameters for processing an individual stock. """
 
     code: str
     name: str = ""
@@ -95,7 +95,7 @@ class AnalysisRequest:
 
 @dataclass
 class AnalysisResult:
-    """ What one stock's run produced. """
+    """ Results of processing an individual stock. """
 
     code: str
     rows: int

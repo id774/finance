@@ -187,7 +187,7 @@ defining a second layer diagram here.
 - The adapter knows nothing about what is on disk, and nothing about data a
   previous provider wrote. Retiring that is a separate, explicit command.
 - The dates a fetch may ask for are decided above the adapter, by the settings
-  that describe the plan. The adapter answers the range it is given.
+  that describe the plan. The adapter retrieves data for the specified range.
 - Errors are distinguished by what the operator would do about them:
   authentication, rate limit, a dataset outside the plan, an invalid stock
   code, and everything else.
