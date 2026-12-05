@@ -52,8 +52,8 @@
 #  - pandas, pytest
 #
 #  Version History:
-#  v1.3 2026-11-12
-#       Bound numerical roundoff in indicator fixture comparisons.
+#  v1.3 2026-12-05
+#       Bound roundoff in indicator comparisons, including CCI.
 #  v1.2 2026-09-09
 #       Verify that stored price history omits empty calendar gaps.
 #  v1.1 2026-08-24
@@ -226,6 +226,8 @@ def test_regenerated_indicators_match_the_committed_fixture(raw_prices, indicato
             rtol = 3e-12
         elif column in ("macd", "macdsignal", "macdhist"):
             rtol = 1e-11
+        elif column == "cci14":
+            rtol = 2e-12
         elif column in ("mfi14", "slowk", "fastd"):
             atol = 1e-12
         np.testing.assert_allclose(
