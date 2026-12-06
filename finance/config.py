@@ -16,15 +16,15 @@
 #
 #  Precedence is command line, then environment, then configuration
 #  file, then default. A value that cannot be used is refused here,
-#  before any work begins, because this pipeline runs unattended and a
-#  setting rejected at 18:10 is cheaper than a wrong file written at
-#  18:11.
+#  before any work begins, because this pipeline runs unattended. Rejecting
+#  an invalid setting at 18:10 is less costly than writing an incorrect
+#  file at 18:11.
 #
 #  The J-Quants API key is the one setting that is read from the
 #  environment only. It is deliberately not accepted from the YAML file:
-#  a credential in a file next to the code is a credential that is one
-#  careless `git add` away from being published, and there is no reason
-#  to offer that route when the environment already works. It is held in
+#  a careless `git add` could stage a credential stored next to the code
+#  for accidental publication. There is no reason to allow that when
+#  environment variables already work. It is held in
 #  a field excluded from the dataclass repr, so that logging a Settings
 #  cannot disclose it.
 #
