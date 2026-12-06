@@ -148,7 +148,7 @@ def to_api_code(code: str) -> str:
         The five character code.
 
     Raises:
-        InvalidStockCodeError: The code cannot name a listing.
+        InvalidStockCodeError: The code does not identify a listing.
     """
     candidate = str(code).strip().upper()
     if LOCAL_CODE_PATTERN.match(candidate):
@@ -156,8 +156,8 @@ def to_api_code(code: str) -> str:
     if API_CODE_PATTERN.match(candidate):
         return candidate
     raise InvalidStockCodeError(
-        "{0!r} is not a Japanese listing code. Four characters, or five as the API "
-        "spells them, are expected.".format(code)
+        "{0!r} is not a Japanese listing code. The code must have four characters "
+        "or five in the API format.".format(code)
     )
 
 
@@ -226,7 +226,7 @@ def normalize(rows: list[dict[str, Any]], code: str) -> pd.DataFrame:
 
     index = pd.to_datetime([row[DATE_FIELD] for row in rows], errors="coerce")
     if index.hasnans:
-        raise DataSourceError("Response for {0} carries an unreadable date".format(code))
+        raise DataSourceError("Response for {0} contains an unreadable date".format(code))
 
     frame = pd.DataFrame(
         {
@@ -363,7 +363,7 @@ class JQuantsSource:
         if retry_after is not None:
             delay = max(delay, retry_after)
         logger.warning(
-            "The API answered %d; retrying in %.1fs (attempt %d of %d)",
+            "The API returned HTTP %d. Retrying in %.1fs (attempt %d of %d)",
             status,
             delay,
             attempt,
@@ -423,10 +423,10 @@ class JQuantsSource:
             body = response.json()
         except Exception as exc:  # noqa: BLE001 - any decode failure is the same fault
             raise DataSourceError(
-                "The API answered with a body that is not JSON"
+                "The API returned a response body that is not JSON"
             ) from exc
         if not isinstance(body, dict):
-            raise DataSourceError("The API answered with a body that is not an object")
+            raise DataSourceError("The API returned a response body that is not an object")
         return body
 
     def _raise_for_status(self, response: object, status: int) -> None:
@@ -447,7 +447,7 @@ class JQuantsSource:
                     status, suffix
                 )
             )
-        raise DataSourceError("The J-Quants API answered HTTP {0}{1}".format(status, suffix))
+        raise DataSourceError("The J-Quants API returned HTTP {0}{1}".format(status, suffix))
 
     def _fetch_rows(self, code: str, start: date, end: date) -> list[dict[str, Any]]:
         """ Return every row of the range, following pagination to the end. """

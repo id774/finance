@@ -17,8 +17,8 @@
 #  layouts are therefore stated as constants and asserted by
 #  test/test_contract.py, and neither is derived from anything.
 #
-#  This module computes. It does not read or write. It is handed the
-#  frames it aggregates.
+#  This module performs calculations on the data frames it receives. It
+#  does not read or write external data.
 #
 #  Author: id774 (More info: https://id774.net)
 #  Source Code: https://github.com/id774/finance

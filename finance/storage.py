@@ -14,9 +14,8 @@
 #  index labels, data_source.txt file name and key order in constants so
 #  call sites do not restate them.
 #
-#  This module decides no path. It is told where to write, so that the
-#  layers above it own the layout and a test can point it at a temporary
-#  directory.
+#  Callers specify the paths used by this module and determine the
+#  directory layout. Tests can specify a temporary directory.
 #
 #  The generated CSV and data_source.txt writers replace their target
 #  atomically: content is completed in a sibling temporary file first, and
