@@ -400,16 +400,16 @@ the evidence that the calculations are the same ones.
 
 | Aspect | How the adapter handles it |
 |---|---|
-| Adjustment factor | Applied by the provider; `AdjFactor` itself is not carried into the frame |
+| Adjustment factor | Applied by the provider. `AdjFactor` itself is not carried into the frame |
 | Turnover value (`Va`) | Not carried. No indicator, summary or chart uses it |
 | Volume | The adjusted volume, so that it is on the same basis as the prices |
-| Trading day | The provider returns trading days only; the frame is reindexed to business days, and a non-trading weekday is an empty row the pipeline drops |
+| Trading day | The provider returns trading days only. The frame is reindexed to business days, and a non-trading weekday is an empty row the pipeline drops |
 | Missing values | A field present and null becomes a gap, never a zero |
 | Split, reverse split | Absorbed by the adjusted series |
-| Delisting | The provider stops returning rows; the summary drops the stock as stale |
-| Stock code | Four characters in the stock lists and in every generated file name; five, with a trailing zero, only inside the adapter |
+| Delisting | The provider stops returning rows. The summary drops the stock as stale |
+| Stock code | Stock codes have four characters in the stock lists and in every generated file name. They have five characters, with a trailing zero, only inside the adapter |
 | Dates | `YYYY-MM-DD`, parsed to a tz-naive midnight index. No timezone is involved: these are trading dates, not timestamps |
-| Delay | The configured publication window limits the newest date a fetch may request; `data_source.txt` records the actual `last_trading_day` rather than a copied provider delay. |
+| Delay | The configured publication window limits the newest date a fetch may request. `data_source.txt` records the actual `last_trading_day` rather than a copied provider delay. |
 
 **Legacy rows.** Data stored under the previous provider is not merged with
 this. Where the meaning of a series cannot be shown to be the same, mixing it is
