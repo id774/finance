@@ -12,7 +12,7 @@
 #  The command exits successfully when mail is not configured or when
 #  the host is not permitted to send. That is deliberate: a workstation
 #  running the pipeline for a look at a chart should not fail its run
-#  over a mail it was never meant to send.
+#  over an email it was never meant to send.
 #
 #  Author: id774 (More info: https://id774.net)
 #  Source Code: https://github.com/id774/finance
@@ -30,7 +30,7 @@
 #      Generated file to send, relative to the data directory. Defaults
 #      to summary.csv.
 #  - subject
-#      Human readable report name placed in the subject line.
+#      Human-readable report name placed in the subject line.
 #  - --dry-run
 #      Print the message that would be sent and send nothing.
 #

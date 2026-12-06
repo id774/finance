@@ -295,7 +295,7 @@ class Analysis:
         return frame.dropna(how="all")
 
     def _classify(self, code: str, ret_index: pd.Series, remember: bool) -> int:
-        """ Train the classifier and return its verdict on the next day. """
+        """ Train the classifier and return its classification for the next day. """
         name = "clf_{0}.pickle".format(code)
         classifier = TrendClassifier(estimator=self.model_store.load(name))
         _, train_y = classifier.train(ret_index)

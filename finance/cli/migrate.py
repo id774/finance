@@ -10,9 +10,9 @@
 #  them from the current data source.
 #
 #  It is run once, by hand, when the data source changes. It is not part
-#  of run.sh and nothing calls it on a schedule: an operation that moves
-#  the operator's stored history has no business happening at 18:10
-#  without them.
+#  of run.sh and nothing calls it on a schedule. An operation that moves
+#  the operator's stored history must not run automatically at 18:10
+#  without the operator's involvement.
 #
 #  Author: id774 (More info: https://id774.net)
 #  Source Code: https://github.com/id774/finance

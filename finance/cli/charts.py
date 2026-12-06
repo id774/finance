@@ -11,7 +11,7 @@
 #  The options are the ones bin/charts.py has always accepted, with the
 #  same letters and the same meanings, because run.sh and the operator's
 #  crontab pass them. optparse was replaced by argparse. Nothing else
-#  about the interface moved.
+#  about the interface changed.
 #
 #  Author: id774 (More info: https://id774.net)
 #  Source Code: https://github.com/id774/finance
