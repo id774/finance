@@ -55,7 +55,7 @@ class AuthenticationError(DataSourceError):
 
 
 class RateLimitError(DataSourceError):
-    """ Raised when the market data API refuses a request as too frequent. """
+    """ Raised when the market data API rejects a request because requests are too frequent. """
 
 
 class DataUnavailableError(DataSourceError):
@@ -70,7 +70,7 @@ class DataUnavailableError(DataSourceError):
 
 
 class InvalidStockCodeError(DataSourceError):
-    """ Raised when a stock code cannot name a listing at the source. """
+    """ Raised when a stock code does not identify a listing at the data source. """
 
 
 class DataFormatError(FinanceError):

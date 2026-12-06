@@ -5,7 +5,7 @@
 # finance/stocklist.py: Stock list parsing
 #
 #  Description:
-#  Read the comma separated stock lists that decide which stocks a run
+#  Read the comma-separated stock lists that decide which stocks a run
 #  covers: stocks.txt, topix_core30.txt and the operator's private
 #  holdings file. These stock lists share one format and differ only in
 #  how many columns they carry.
@@ -71,7 +71,7 @@ def read_stock_list(path: str | os.PathLike[str]) -> list[StockEntry]:
     Read a stock list file.
 
     Args:
-        path: Path of a comma separated file whose first two columns are
+        path: Path of a comma-separated file whose first two columns are
             the code and the short name.
 
     Returns:
