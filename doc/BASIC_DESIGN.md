@@ -14,10 +14,10 @@ not restate them.
 
 - **Preserve the output contract.** The existing file format takes precedence
   over changes that would simplify the internal structure.
-- **Dependency points one way.** A layer never imports one above it.
-- **Computation is separable from the world.** A module that computes does not
-  open a file, make a request or read the environment, so that it can be tested
-  by passing it values.
+- **Dependencies point in one direction.** A layer never imports one above it.
+- **Computation is independent of external resources.** A module that computes
+  does not open a file, make a request or read the environment, so that it can
+  be tested by passing it values.
 - **A foreign type stops at its boundary.** No exception, client object or
   library-specific value from `requests`, TA-Lib, scikit-learn or matplotlib
   travels above the module that owns it.
