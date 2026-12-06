@@ -39,7 +39,8 @@ does and does not provide.
 - **Technical indicators through TA-Lib**, with the indicator definitions
   maintained in `finance/indicators.py` and the generated schema documented
   in [`doc/DATA_CONTRACT.md`](doc/DATA_CONTRACT.md)
-- **A trend classifier and a price regression**, refreshed nightly per stock
+- **A trend classifier and a price regression model**, refreshed nightly per
+  stock
 - **Candlestick charts** for the standard, short-term, and long-term views,
   drawn without a display
 - **Summary tables** for a portfolio, TOPIX Core30 and an RSI14 screening
@@ -53,7 +54,7 @@ does and does not provide.
 - Linux (Debian, Ubuntu) with cron for production use
 - A Japanese TrueType font for the chart captions
 
-Python 3.11 is the current compatibility floor. The authoritative Python
+Python 3.11 is the minimum supported version. The authoritative Python
 requirement and dependency version ranges are declared in `pyproject.toml`.
 This README does not duplicate the currently resolved dependency versions.
 
@@ -101,8 +102,9 @@ code, the tests and the deployment are arranged around them:
   it at no cost, it is offered for programmatic access, and its terms permit
   this use.
 - **Nothing is scraped.** No page written for a human is parsed for prices, and
-  no undocumented endpoint is called. Where a free plan does not carry something,
-  the capability is withdrawn rather than obtained by other means.
+  no undocumented endpoint is called. When the free plan does not provide the
+  required data, the capability is withdrawn rather than obtained by other
+  means.
 - **Publishing the code is not publishing the data.** This source is open
   source. The market data put through it is not, and never becomes so by being
   processed here.
@@ -119,7 +121,7 @@ code, the tests and the deployment are arranged around them:
 
 Prices come from the **J-Quants API**, the market data service JPX Market
 Innovation & Research operates for individual investors, on its **Free plan**.
-The pipeline speaks to the published **v2** interface: a base URL of
+The pipeline uses the documented **v2** API: a base URL of
 `https://api.jquants.com/v2`, an API key sent as the `x-api-key` request header,
 and `GET /equities/bars/daily` for daily bars, following `pagination_key` until
 the response carries none. The v1 refresh-token exchange was withdrawn on
@@ -143,8 +145,8 @@ The system is built around those configured limits:
 - It never asks for a date newer than the configured publication window, and
   reports the last trading day it holds so the delay is visible rather than
   hidden.
-- A configured start date older than the configured retention window is
-  raised to the available window, and the run says so.
+- If the configured start date is older than the retention window, the program
+  adjusts it to the earliest available date and reports the adjustment.
 - Every configured indicator must fit inside the configured retention
   window. The test in `test/test_plan_window.py` enforces that relationship.
 - A shortfall is **never** made up from another source. No paid plan is

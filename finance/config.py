@@ -336,7 +336,7 @@ def _first(*values: Any) -> Any:
 
 
 def _as_bool(value: Any, name: str) -> bool:
-    """ Interpret a configuration value as a boolean, or refuse it. """
+    """ Interpret a configuration value as a boolean, or raise an error if it is invalid. """
     if isinstance(value, bool):
         return value
     candidate = str(value).strip().lower()
@@ -348,7 +348,7 @@ def _as_bool(value: Any, name: str) -> bool:
 
 
 def _as_int(value: Any, name: str) -> int:
-    """ Interpret a configuration value as an integer, or refuse it. """
+    """ Interpret a configuration value as an integer, or raise an error if it is invalid. """
     try:
         return int(str(value))
     except (TypeError, ValueError) as exc:
@@ -356,7 +356,7 @@ def _as_int(value: Any, name: str) -> int:
 
 
 def _as_float(value: Any, name: str) -> float:
-    """ Interpret a configuration value as a number, or refuse it. """
+    """ Interpret a configuration value as a number, or raise an error if it is invalid. """
     try:
         return float(str(value))
     except (TypeError, ValueError) as exc:
@@ -391,7 +391,7 @@ def _as_positive_float(value: Any, name: str) -> float:
     """
     Interpret a configuration value as a finite number above zero.
 
-    nan and +/-inf are refused: a naive comparison against zero lets both
+    nan and +/-inf are rejected: a naive comparison against zero lets both
     through, since neither satisfies "not greater than zero".
     """
     number = _as_float(value, name)
@@ -406,7 +406,7 @@ def _as_non_negative(value: Any, name: str) -> float:
     """
     Interpret a configuration value as a finite number of zero or more.
 
-    nan and +/-inf are refused. See _as_positive_float.
+    nan and +/-inf are rejected. See _as_positive_float.
     """
     number = _as_float(value, name)
     if not math.isfinite(number) or number < 0:
@@ -425,7 +425,7 @@ def _as_non_negative_int(value: Any, name: str) -> int:
 
 
 def _as_port(value: Any, name: str) -> int:
-    """ Interpret a configuration value as a TCP port, or refuse it. """
+    """ Interpret a configuration value as a TCP port, or raise an error if it is invalid. """
     number = _as_int(value, name)
     if not 1 <= number <= 65535:
         raise ConfigurationError(
@@ -436,7 +436,7 @@ def _as_port(value: Any, name: str) -> int:
 
 def validate_log_level(value: Any) -> str:
     """
-    Return a logging level name, or refuse an unknown one.
+    Return a logging level name, or raise an error if the name is unknown.
 
     Shared with finance.cli so that the command-line --log-level override
     is held to the same rule as an environment or configuration-file value.
@@ -450,7 +450,7 @@ def validate_log_level(value: Any) -> str:
 
 
 def _parse_date(value: str, name: str) -> date:
-    """ Parse a YYYY-MM-DD setting, or refuse it. """
+    """ Parse a YYYY-MM-DD setting, or raise an error if it is invalid. """
     try:
         return datetime.strptime(str(value), "%Y-%m-%d").date()
     except ValueError as exc:
@@ -553,7 +553,7 @@ def _load_jquants(section: dict[str, Any]) -> JQuantsSettings:
     Resolve the J-Quants settings.
 
     The key comes from the environment alone. A key found under the
-    jquants section of the configuration file is refused rather than
+    jquants section of the configuration file is rejected rather than
     used, because accepting it would make writing a credential into a
     file in the working tree the documented way to configure this.
     """
@@ -600,7 +600,7 @@ def _load_jquants(section: dict[str, Any]) -> JQuantsSettings:
 
 
 def _load_mail(section: dict[str, Any]) -> MailSettings:
-    """ Resolve the notification settings and refuse an unusable combination. """
+    """ Resolve the notification settings and reject an invalid combination. """
     enabled = _as_bool(
         _first(_env("MAIL_ENABLED"), section.get("enabled"), False),
         "mail enabled",
