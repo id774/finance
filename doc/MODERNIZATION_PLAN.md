@@ -196,7 +196,7 @@ The dashboard degrades gracefully: the link 404s.
 | `run.sh` `#!/bin/bash`, unquoted variables, backticks, `exit 0` at the end | Rewritten as POSIX `sh` that reports failure. |
 | `cron.d/stock` at 18:10 on weekdays | **Kept exactly.** It is an operational contract, and nothing about it is broken. |
 | `update_charts.sh` | Referenced by nothing. A reduced duplicate of `run.sh`. Removed. |
-| `bin/demo.py` | An ipython aid that duplicates the pipeline. Removed; the CLI does the same thing. |
+| `bin/demo.py` | An ipython aid that duplicates the pipeline. Removed because the CLI does the same thing. |
 
 ---
 
@@ -288,7 +288,7 @@ in the adapter and not allowed to reach the analysis code.
 | Price basis | unadjusted OHLC beside an adjusted close | adjusted OHLC, close and volume | all six columns taken from one adjusted basis |
 | Index | dates parsed from pages or readers | `Date` strings | parsed to a tz-naive midnight index, sorted and deduplicated |
 | Calendar | business-day frame | trading days | reindexed to business days, preserving the downstream contract |
-| Split handling | Yahoo Japan adjusted close for splits only | adjusted fields cover splits and reverse splits | adjusted series used throughout; dividends are not adjusted |
+| Split handling | Yahoo Japan adjusted close for splits only | adjusted fields cover splits and reverse splits | adjusted series used throughout, without dividend adjustments |
 | Availability | current data and long history | delayed, bounded Free plan window | requests clamped to the published plan window |
 
 Stored files from the Yahoo-based provider are not combined with J-Quants rows.
@@ -475,7 +475,7 @@ environment.
 | Start date | `FINANCE_START_DATE` | `2014-10-01` |
 | Chart font | `FINANCE_FONT_PATH` | the Debian Japanese Gothic path |
 | Log level | `FINANCE_LOG_LEVEL` | `INFO` |
-| Mail settings | `FINANCE_MAIL_*` | unset; notification is skipped |
+| Mail settings | `FINANCE_MAIL_*` | unset, so notification is skipped |
 
 A YAML file may supply the same keys, matching how `finance-dashboard` is
 configured on the same host. Precedence is CLI option, then environment, then
@@ -527,13 +527,13 @@ Contracts first, because they are the hardest to walk back:
 
 | Risk | Mitigation |
 |---|---|
-| The J-Quants series differs from stored Yahoo-based history | `finance-migrate` archives the old files before history is rebuilt; providers are never merged |
+| The J-Quants series differs from stored Yahoo-based history | `finance-migrate` archives the old files before history is rebuilt. Providers are never merged |
 | The Free plan is delayed and retains bounded history | Fetch and staleness windows use the plan's published date and configured retention |
-| Charts cannot be pixel-identical | Series, colours, labels, caption, figure size and file names preserved; the caption is asserted by test |
+| Charts cannot be pixel-identical | Series, colours, labels, caption, figure size and file names preserved. A test checks the caption |
 | Existing pickles in `clf/` were written by scikit-learn 0.17 and cannot be loaded | An unreadable model file is logged and a fresh model trained in its place, which is what the first run of any new stock already does |
 | A summary column shifting would corrupt the dashboard silently | Contract tests parse the files exactly as the dashboard does |
-| The provider API or its limits may change | Confined to one adapter and plan settings behind a protocol; a replacement does not reach the analysis layer |
-| pandas 3 changed `Series.__getitem__` and copy semantics | Positional access is now explicit `.iloc` everywhere; the fixture comparison would catch a regression |
+| The provider API or its limits may change | Confined to one adapter and plan settings behind a protocol. A replacement does not reach the analysis layer |
+| pandas 3 changed `Series.__getitem__` and copy semantics | Positional access is now explicit `.iloc` everywhere. The fixture comparison would catch a regression |
 
 ---
 
