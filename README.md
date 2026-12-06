@@ -379,7 +379,7 @@ finance-charts -c 7203 -n トヨタ -y 60
 | `-r, --readfile FILE` | Read stored prices from this CSV instead of `stock_CODE.csv` |
 | `-u, --update` | Fetch, rewrite both CSVs and persist the retrained models |
 | `-d, --date DATE` | Earliest date to fetch. A date before the plan's window is raised to it |
-| `-y, --days N` | Trailing rows to analyse and chart. `0` means all; negative values are rejected |
+| `-y, --days N` | Trailing rows to analyse and chart. `0` means all. Negative values are rejected |
 | `-a, --axis N` | `1` price panel only, `2` adds the oscillator panel |
 | `-p, --complexity N` | `1` to `3`, how many series each panel carries |
 
@@ -408,7 +408,7 @@ finance-summary -o screening_rsi14.csv -r 1 -c rsi14 -a -k rsi14
 |---|---|
 | `-s, --stock FILE` | Stock list to aggregate. Defaults to the configured list |
 | `-o, --output FILE` | Output name inside the data directory |
-| `-r, --range N` | Rows the change spans. Must be at least `1`; `1` compares the last two |
+| `-r, --range N` | Rows the change spans. Must be at least `1`. A value of `1` compares the last two |
 | `-k, --sortkey KEY` | Column to sort by. Defaults to `Ratio` |
 | `-a, --ascending` | Sort ascending |
 | `-c, --screening_key KEY` | Report this indicator instead of the model outputs |

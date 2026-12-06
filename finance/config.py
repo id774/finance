@@ -270,7 +270,7 @@ class Settings:
             return earliest, end
         if configured < earliest:
             logger.info(
-                "Start date %s is older than the plan window; using %s",
+                "The start date %s is older than the plan window, so the run will use %s.",
                 configured,
                 earliest,
             )
