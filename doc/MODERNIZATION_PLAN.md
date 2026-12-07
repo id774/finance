@@ -310,7 +310,7 @@ integration test.
 ```text
 finance/
   __init__.py        version, logging setup
-  config.py          Settings; the only module that reads the environment
+  config.py          Settings (the only module that reads the environment)
   errors.py          the error hierarchy
   stocklist.py       parsing stocks.txt and its variants
   indicators.py      TechnicalIndicators — pure computation

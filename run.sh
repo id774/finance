@@ -257,7 +257,7 @@ main() {
     log ""
 
     if [ "$failures" -gt 0 ]; then
-        echo "[ERROR] $failures step(s) failed; see $JOBLOG" >&2
+        echo "[ERROR] $failures step(s) failed. See $JOBLOG" >&2
         return 1
     fi
     return 0

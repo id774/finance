@@ -680,7 +680,7 @@ first install and what to check afterwards.
 .
 ├── finance/
 │   ├── __init__.py        # version and logging setup
-│   ├── config.py          # settings; the only module reading the environment
+│   ├── config.py          # settings (the only module reading the environment)
 │   ├── errors.py          # error hierarchy
 │   ├── stocklist.py       # stock list parsing
 │   ├── indicators.py      # technical indicators
@@ -698,7 +698,7 @@ first install and what to check afterwards.
 ├── bin/                   # compatibility wrappers for the old paths
 ├── test/                  # pytest suite and the committed fixtures
 │   └── integration/       # networked checks, excluded by default
-├── data/                  # stock lists; generated files are gitignored
+├── data/                  # stock lists (generated files are gitignored)
 ├── clf/                   # pickled models, gitignored
 ├── doc/                   # requirements, design, contract, deployment, license
 ├── cron.d/stock           # the schedule

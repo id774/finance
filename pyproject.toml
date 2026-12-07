@@ -62,7 +62,7 @@ testpaths = ["test"]
 python_files = ["test_*.py"]
 addopts = "--strict-markers -m 'not integration'"
 markers = [
-    "integration: tests that reach the network; excluded from the default run",
+    "integration: Tests that access the network and are excluded from the default run",
 ]
 # A FutureWarning from pandas or NumPy is how the next API removal
 # announces itself. This repository was left behind by exactly that, so

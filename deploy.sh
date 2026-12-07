@@ -192,12 +192,12 @@ report() {
     echo "[INFO] Schedule:   /etc/cron.d/stock"
     echo "[INFO] Credential: $TARGET_DIR/env"
     if ! sudo grep -q '^JQUANTS_API_KEY=.' "$TARGET_DIR/env" 2>/dev/null; then
-        echo "[WARN] $TARGET_DIR/env carries no API key;" \
-             "the fetching step will fail until it does."
+        echo "[WARN] $TARGET_DIR/env carries no API key." \
+             "The fetching step will fail until it does."
     fi
     if [ ! -f "$TARGET_DIR/data/my_stocks.txt" ]; then
-        echo "[WARN] $TARGET_DIR/data/my_stocks.txt is absent;" \
-             "the portfolio summary will fail until it exists."
+        echo "[WARN] $TARGET_DIR/data/my_stocks.txt is absent." \
+             "The portfolio summary will fail until it exists."
     fi
 }
 

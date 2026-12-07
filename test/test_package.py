@@ -172,7 +172,7 @@ def test_no_library_module_prints(path: Path):
     tree = parse(path)
     for node in ast.walk(tree):
         if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
-            assert node.func.id != "print", "{0} prints; use logging".format(path)
+            assert node.func.id != "print", "{0} uses print. Use logging instead.".format(path)
 
 
 @pytest.mark.parametrize("path", python_files(), ids=lambda p: p.name)
