@@ -140,7 +140,7 @@ def parse_arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser.add_argument("-d", "--date", dest="startdate", help="start date as YYYY-MM-DD")
     parser.add_argument(
         "-y", "--days", dest="days", type=_days, default=DEFAULT_DAYS,
-        help="rows to analyse; 0 means all, negative is rejected",
+        help="Rows to analyse (0 means all rows. Negative values are rejected.)",
     )
     parser.add_argument(
         "-a", "--axis", dest="axis", type=int, default=DEFAULT_AXIS, choices=(1, 2),

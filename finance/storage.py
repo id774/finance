@@ -360,7 +360,7 @@ class ModelStore:
                 return pickle.load(handle)
         except (OSError, pickle.UnpicklingError, AttributeError, ImportError, EOFError) as exc:
             logger.warning(
-                "Stored model %s could not be loaded (%s); training a new one", target, exc
+                "Stored model %s could not be loaded (%s). Training a new one", target, exc
             )
             return None
 

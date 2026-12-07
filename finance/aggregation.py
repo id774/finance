@@ -148,7 +148,7 @@ class Aggregator:
         columns = summary_columns(screening_key)
         if sortkey is not None and sortkey not in columns:
             raise DataFormatError(
-                "Cannot sort by {0}; this summary has {1}".format(sortkey, ", ".join(columns))
+                "Cannot sort by {0}. This summary has {1}".format(sortkey, ", ".join(columns))
             )
 
         offset = span * -1 - 1

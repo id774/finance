@@ -107,7 +107,7 @@ def parse_arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
     )
     parser.add_argument(
         "-r", "--range", dest="span", type=_span, default=1,
-        help="rows the change spans; must be at least 1",
+        help="Number of rows spanned by the change (at least 1)",
     )
     parser.add_argument(
         "-k", "--sortkey", dest="sortkey", default=DEFAULT_SORT_KEY, help="column to sort by"

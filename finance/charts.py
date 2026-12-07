@@ -118,7 +118,7 @@ def _load_font(font_path: str):
 
     if font_path and os.path.exists(font_path):
         return font_manager.FontProperties(fname=font_path)
-    logger.warning("Caption font not found at %s; Japanese text may not render", font_path)
+    logger.warning("Caption font not found at %s. Japanese text may not render", font_path)
     return None
 
 
