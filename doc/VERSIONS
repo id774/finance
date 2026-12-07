@@ -1,6 +1,12 @@
 finance Repository Version History
 ==================================
 
+v1.0.4 (Release Date: TBD)
+--------------------------
+- Account for numerical roundoff in CCI tests with TA-Lib 0.8.4.
+- Improve English in documentation, source comments, and diagnostic messages,
+  and clarify repository maintenance policies.
+
 v1.0.3 (2026-11-24)
 -------------------
 - Preserve five-day T3 Bollinger bands with current TA-Lib releases.
