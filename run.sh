@@ -67,7 +67,7 @@
 #
 #  Version History:
 #  v1.1 2026-09-13
-#       Normalize shared usage and command checks; keep pipeline checks separate.
+#       Normalize shared usage and command checks. Keep pipeline checks separate.
 #  v1.0 2026-08-14
 #       Initial release.
 #

@@ -1,8 +1,8 @@
 .DS_Store
 .svn
 
-# Generated data. The stock lists under data/ are tracked; everything
-# the pipeline writes into it is not. Market data obtained from the
+# Generated data. The stock lists under data/ are tracked, but files written
+# there by the pipeline are not. Market data obtained from the
 # J-Quants API must never be committed: the licence covers personal
 # analysis, not redistribution, and a public repository is
 # redistribution.

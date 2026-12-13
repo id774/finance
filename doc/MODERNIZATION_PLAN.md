@@ -54,7 +54,7 @@ finance-dashboard (FastAPI)
 | `bin/email.rb` | Ruby script mailing a CSV to the operator |
 | `lib/*.py` | Nine modules imported by mutating `sys.path` |
 | `test/*.py` | Eight `nose` test modules plus two CSV fixtures |
-| `data/` | `stocks.txt`, `topix_core30.txt`; generated files are gitignored |
+| `data/` | `stocks.txt` and `topix_core30.txt` are tracked. Generated files are ignored by Git. |
 | `clf/` | Pickled models, one pair per stock code |
 | `cron.d/stock` | `10 18 * * 1-5 root /var/stock/run.sh` |
 | `run.sh` | The daily pipeline |

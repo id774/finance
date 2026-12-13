@@ -31,7 +31,7 @@
 #
 #  Version History:
 #  v1.2 2026-09-12
-#       Preserve explicit history paths under --data-dir; this fixes incompatible
+#       Preserve explicit history paths under --data-dir to fix incompatible
 #       path resolution from the prior implementation.
 #  v1.1 2026-09-09
 #       Validate command-line log levels with the shared configuration rule.
