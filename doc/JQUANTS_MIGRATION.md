@@ -50,12 +50,12 @@ What it established:
 | Base URL | `https://api.jquants.com/v2` |
 | Authentication | An API key issued from the J-Quants dashboard, sent as the `x-api-key` request header |
 | Daily bars | `GET /equities/bars/daily`, parameters `code`, `from`, `to`, or `date` |
-| Response | A JSON object; rows under `data` |
+| Response | A JSON object with rows under `data` |
 | Pagination | A `pagination_key` member, echoed as a query parameter until the response carries none |
-| Rate limit | Per plan; `429` on exceeding it |
+| Rate limit | Depends on the plan. Exceeding the limit returns `429`. |
 | Free plan datasets | Listed issues, daily bars, financial statements, earnings dates |
 | Free plan window | Published in arrears — twelve weeks at the time of writing — with about two years of history behind that point |
-| Terms | Personal analysis permitted; redistributing the data and providing a continuing analysis service to third parties prohibited |
+| Terms | Personal analysis is permitted. Redistributing the data and providing a continuing analysis service to third parties are prohibited. |
 
 The v2 field names for daily bars are abbreviated, which is the change that
 mattered most to the adapter:

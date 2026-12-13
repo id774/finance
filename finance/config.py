@@ -88,7 +88,7 @@
 #
 #  Version History:
 #  v1.2 2026-09-12
-#       Reject invalid config sources and ranges; track explicit history paths.
+#       Reject invalid config sources and ranges. Track explicit history paths.
 #  v1.1 2026-09-09
 #       Reject malformed sections, booleans, log levels and mail ports at load.
 #  v1.0 2026-08-14
