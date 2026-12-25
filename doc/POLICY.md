@@ -446,7 +446,7 @@ the license or redistribution terms that apply to it.
 - The shebang is `#!/usr/bin/env python`. Do not write `python3`.
 - The encoding header `# -*- coding: utf-8 -*-` follows the shebang.
 - Every module starts with the header block described under
-  [Documentation](#27-documentation).
+  [Documentation](#27-documentation-and-versioning).
 - Comments are in English, in the imperative, and short. A comment says why, not
   what.
 - Type hints are used on the public functions of a module, where they aid the
